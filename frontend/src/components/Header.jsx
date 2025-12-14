@@ -9,11 +9,10 @@ const Header = () => {
   return (
     <>
       {/* Top Bar */}
-      <div className="bg-[#00a699] text-white py-2 px-4">
-        <div className="max-w-7xl mx-auto flex items-center justify-between text-sm">
-          <div className="flex items-center gap-2">
-            <span className="font-medium">IndiaMART</span>
-            <span className="text-white/80">is a member of IndiaMART</span>
+      <div className="bg-white border-b py-1.5 px-4">
+        <div className="max-w-7xl mx-auto flex items-center justify-between text-xs">
+          <div className="flex items-center gap-2 text-gray-600">
+            <span className="font-semibold text-[#00a699]">is a member of IndiaMART</span>
           </div>
         </div>
       </div>
