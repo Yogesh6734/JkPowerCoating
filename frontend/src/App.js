@@ -1,38 +1,41 @@
-import { useEffect } from "react";
-import "@/App.css";
+import React from "react";
+import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+import Header from "./components/Header";
+import ProductGrid from "./components/ProductGrid";
+import AboutSection from "./components/AboutSection";
+import ServicesSection from "./components/ServicesSection";
+import HSNSection from "./components/HSNSection";
+import ContactSidebar from "./components/ContactSidebar";
+import Footer from "./components/Footer";
+import { Toaster } from "./components/ui/toaster";
 
 const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
+    <div className="min-h-screen bg-white">
+      <Header />
+      
+      <main>
+        <div className="max-w-7xl mx-auto px-4 py-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {/* Main Content */}
+            <div className="lg:col-span-2">
+              <ProductGrid />
+              <AboutSection />
+              <ServicesSection />
+              <HSNSection />
+            </div>
+            
+            {/* Sidebar */}
+            <div className="lg:col-span-1">
+              <ContactSidebar />
+            </div>
+          </div>
+        </div>
+      </main>
+      
+      <Footer />
+      <Toaster />
     </div>
   );
 };
@@ -42,9 +45,7 @@ function App() {
     <div className="App">
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
+          <Route path="/" element={<Home />} />
         </Routes>
       </BrowserRouter>
     </div>
